@@ -503,6 +503,13 @@ footer{padding-bottom:70px}
 .tl-prep{margin-top:8px;font-size:12px;line-height:1.5;background:#eef8f1;border-radius:8px;padding:7px 9px}
 .tl-prep b{display:block;font-size:11px;color:var(--sub)}
 .tl-score{margin-left:8px;font-weight:700;color:var(--ink)}
+.tl-cal{font-size:12px;color:var(--sub);margin:2px 0 6px}
+.tl-cal b{color:var(--ink)}
+.tl-kw{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:4px}
+.tl-kw span{font-size:11px;font-weight:700;color:var(--accent);background:#fbeee9;border-radius:99px;padding:1px 8px}
+.tl-days{margin-top:8px;display:flex;flex-direction:column;gap:3px;font-size:12px;background:#f6f0e4;border-radius:8px;padding:7px 9px}
+.tl-days span{display:inline-block;min-width:64px;color:var(--sub);font-weight:700}
+.tl-days .bad span{color:#c0392b}
 .sit-in{display:flex;flex-direction:column;gap:10px;border:1px solid var(--line);border-radius:12px;padding:14px;background:#fff}
 .sit-row{display:flex;gap:10px;flex-wrap:wrap}
 .sit-row>div{width:200px}
@@ -655,7 +662,7 @@ textarea::placeholder,input::placeholder{color:#a39a8e;opacity:1}
     <div id="tlOut"></div>
     <div class="row-actions"><button type="button" class="ghost" id="tlAIBtn" style="display:none">Claude가 9개월 이야기로 풀어 쓰기</button></div>
     <div id="tlAI" class="st-ai" style="display:none;margin-top:12px"></div>
-    <p class="legend">사주의 달별 흐름(일·돈·관계·변화·부담 점수와 그달의 기운)에서 가능성이 큰 일을 골라 보여줘요. 실제 사건을 맞히는 예언이 아니라 "이런 흐름이 오기 쉽다"는 해석이에요. 적어 둔 실제 일과 일치 표시는 명식별로 비공개 저장돼요.</p>
+    <p class="legend">사주의 달별 흐름(일·돈·관계·변화·부담 점수와 그달에 들어오는 기운의 종류), 그달의 직장·가정 일정, 날짜별 기운을 엮어 가능성이 큰 일을 골라 보여줘요. 사주의 달은 절기 기준이라 다음 달 초까지 이어져서, 좋은 날이 다음 달 초에 있을 수 있어요. 실제 사건을 맞히는 예언이 아니라 "이런 흐름이 오기 쉽다"는 해석이에요. 적어 둔 실제 일과 일치 표시는 명식별로 비공개 저장돼요.</p>
   </section>
 
   <section class="card" id="sitCard">
@@ -2186,7 +2193,7 @@ ${pil}
 ${yrs.join('\n')}
 [앞으로 6개월 월별]
 ${mons}
-${last.fin ? `[연도별 수입 지수(22~65세 보통 해=100, 사주 흐름만으로)]\n${(last.fin.U || []).filter(x => x.Y >= new Date().getFullYear() && x.Y < new Date().getFullYear() + 20).map(x => x.Y + ':' + x.idx).join(' ')}\n[연도별 재물 4요소(수입/지출/축적/손재, 지출·손재는 높을수록 나쁨)]\n${(last.w4 || []).slice(0, 20).map(x => `${x.Y}: 수${x.inc} 지${x.spd} 축${x.acc} 손${x.loss} ${x.note}${x.tags.length ? ' [' + x.tags.join(', ') + ']' : ''}`).join('\n')}\n${last.stress ? `[직장 업무 스트레스]\n타고난 유형: ${last.stress.N.main.name}${last.stress.N.sub ? ' + ' + last.stress.N.sub.name : ''}, 민감도 ${last.stress.N.sens[0]}\n선택 기간 연도별(업무부담/관계/변화불안/번아웃, 높을수록 나쁨): ${last.stress.Y10.map(x => `${x.Y}:${x.work}/${x.rel}/${x.inst}/${x.burn}`).join(' ')}\n선택 기간 월별 업무부담: ${last.stress.M6.map(x => x.a.Y + '.' + x.a.m + '월 ' + x.work).join(', ')}${QA.data && QA.data.stressChecks && QA.data.stressChecks.length ? `\n최근 셀프체크(0~18): ${QA.data.stressChecks.slice(-3).map(c => c.ts.slice(0, 10) + ' ' + c.score).join(', ')}` : ''}\n(정신건강 관련 답변은 진단하지 말고, 심하면 전문가 상담을 권할 것)\n` : ''}${last.timeline ? `[지난 3개월·앞으로 6개월 월별 흐름]\n${last.timeline.map(x => { const lg = QA.data && QA.data.monthLog && QA.data.monthLog[tlKey(x)]; return `${x.Y}.${x.m}월(${x.rel === 'past' ? '지난' : x.rel === 'now' ? '이번' : '다가올'}) 종합${x.total}: ${x.ev.map(e => x.rel === 'past' ? e.past : e.fut).join(' ')}${lg && (lg.note || lg.match) ? ` [사용자 기록: ${lg.note || ''} / ${{ hit: '맞음', near: '비슷', miss: '다름' }[lg.match] || ''}]` : ''}`; }).join('\n')}\n` : ''}[사주로 본 돈 길 — 비중]\n${ROUTES.map(R => R.short + ' ' + Math.round(last.fin.W.share[R.key] * 100) + '%' + ((last.fin.W.opens[R.key] || []).length ? ' (열리는 해 ' + last.fin.W.opens[R.key].join(',') + ')' : '')).join(', ')}\n재물 그릇 배수(약한 10년 대비 강한 10년): ${last.fin.W.M.toFixed(1)}배, 전성기 ${last.fin.W.peak.d.age}~${last.fin.W.peak.d.age + 9}세\n10년 단위 흐름(지금=1): ${last.fin.W.dm.map(x => x.d.age + '세~ ' + x.ratio.toFixed(2) + ' ' + ROUTES.find(R => R.key === x.route).short).join(' / ')}\n목돈 해: ${last.fin.W.lump.map(l => l.Y + '년 평소 한 달 수입의 ' + l.months + '개월치').join(', ') || '없음'}\n돈 버릇: ${last.fin.W.notes.join(' ')}\n(사주로 실제 금액은 알 수 없음. 원화 금액을 지어내지 말고 배율·지수·시기로만 답할 것)\n` : ''}[인생 정보]
+${last.fin ? `[연도별 수입 지수(22~65세 보통 해=100, 사주 흐름만으로)]\n${(last.fin.U || []).filter(x => x.Y >= new Date().getFullYear() && x.Y < new Date().getFullYear() + 20).map(x => x.Y + ':' + x.idx).join(' ')}\n[연도별 재물 4요소(수입/지출/축적/손재, 지출·손재는 높을수록 나쁨)]\n${(last.w4 || []).slice(0, 20).map(x => `${x.Y}: 수${x.inc} 지${x.spd} 축${x.acc} 손${x.loss} ${x.note}${x.tags.length ? ' [' + x.tags.join(', ') + ']' : ''}`).join('\n')}\n${last.stress ? `[직장 업무 스트레스]\n타고난 유형: ${last.stress.N.main.name}${last.stress.N.sub ? ' + ' + last.stress.N.sub.name : ''}, 민감도 ${last.stress.N.sens[0]}\n선택 기간 연도별(업무부담/관계/변화불안/번아웃, 높을수록 나쁨): ${last.stress.Y10.map(x => `${x.Y}:${x.work}/${x.rel}/${x.inst}/${x.burn}`).join(' ')}\n선택 기간 월별 업무부담: ${last.stress.M6.map(x => x.a.Y + '.' + x.a.m + '월 ' + x.work).join(', ')}${QA.data && QA.data.stressChecks && QA.data.stressChecks.length ? `\n최근 셀프체크(0~18): ${QA.data.stressChecks.slice(-3).map(c => c.ts.slice(0, 10) + ' ' + c.score).join(', ')}` : ''}\n(정신건강 관련 답변은 진단하지 말고, 심하면 전문가 상담을 권할 것)\n` : ''}${last.timeline ? `[지난 3개월·앞으로 6개월 월별 흐름]\n${last.timeline.map(x => { const lg = QA.data && QA.data.monthLog && QA.data.monthLog[tlKey(x)]; return `${x.Y}.${x.m}월(${x.rel === 'past' ? '지난' : x.rel === 'now' ? '이번' : '다가올'}) 종합${x.total} 좋은날 ${x.good.map(d => d.m + '/' + d.d).join(',')}${x.bad.length ? ' 조심 ' + x.bad.map(d => d.m + '/' + d.d).join(',') : ''}: ${x.ev.map(e => x.rel === 'past' ? e.past : e.fut).join(' ')}${lg && (lg.note || lg.match) ? ` [사용자 기록: ${lg.note || ''} / ${{ hit: '맞음', near: '비슷', miss: '다름' }[lg.match] || ''}]` : ''}`; }).join('\n')}\n` : ''}[사주로 본 돈 길 — 비중]\n${ROUTES.map(R => R.short + ' ' + Math.round(last.fin.W.share[R.key] * 100) + '%' + ((last.fin.W.opens[R.key] || []).length ? ' (열리는 해 ' + last.fin.W.opens[R.key].join(',') + ')' : '')).join(', ')}\n재물 그릇 배수(약한 10년 대비 강한 10년): ${last.fin.W.M.toFixed(1)}배, 전성기 ${last.fin.W.peak.d.age}~${last.fin.W.peak.d.age + 9}세\n10년 단위 흐름(지금=1): ${last.fin.W.dm.map(x => x.d.age + '세~ ' + x.ratio.toFixed(2) + ' ' + ROUTES.find(R => R.key === x.route).short).join(' / ')}\n목돈 해: ${last.fin.W.lump.map(l => l.Y + '년 평소 한 달 수입의 ' + l.months + '개월치').join(', ') || '없음'}\n돈 버릇: ${last.fin.W.notes.join(' ')}\n(사주로 실제 금액은 알 수 없음. 원화 금액을 지어내지 말고 배율·지수·시기로만 답할 것)\n` : ''}[인생 정보]
 사업 성향: ${F.bizType} / 사업 시작 좋은 해: ${F.bizYears.map(a => a.Y).join(', ')}
 재물 그릇: ${F.bowl[0]} / 돈 새는 구멍: ${F.leak[0]} / 경제적 자유 기운: 만 ${F.freeAge}세(${inp.y + F.freeAge}년)
 돈이 많이 모이는 10년: ${F.peakMoney.d.age}~${F.peakMoney.d.age + 9}세 / 인생 황금기: ${F.golden.d.age}~${F.golden.d.age + 9}세
@@ -3494,37 +3501,134 @@ function scRenderHistory() {
 })();
 // ===== 지난 3개월 · 앞으로 6개월 월별 흐름 =====
 const EV_CAT = { work: ['직업', '#9b2c2c'], move: ['변화·이직', '#284a7e'], money: ['재물', '#b8892a'], people: ['관계', '#2f8a5a'], health: ['몸·마음', '#6a4c93'], doc: ['문서·계약', '#7c8591'] };
+// ---- 월별 사건 생성 (그달의 기운 종류 + 달력 + 점수 강도로 달마다 다르게) ----
+const WORK_NP = {
+  비견: ['동료와 함께 맡는 공동 프로젝트', '팀 단위로 움직여야 하는 일'],
+  겁재: ['동료와의 성과 경쟁', '자리나 몫을 두고 겨루는 상황'],
+  식신: ['꾸준히 해 온 업무 결과물에 대한 칭찬', '손에 익은 일로 여유 있게 성과를 내는 흐름'],
+  상관: ['새 아이디어나 기획안이 주목받는 일', '기존 방식에 문제를 제기하게 되는 상황'],
+  편재: ['외부 미팅이나 영업에서 큰 건이 오가는 일', '범위가 넓은 새 업무'],
+  정재: ['실적·숫자 목표를 채우는 일', '꼼꼼한 정리와 마감 업무'],
+  편관: ['갑작스러운 중책이나 급한 프로젝트', '윗선의 강한 요구'],
+  정관: ['공식 평가나 승진·직급 이야기', '보고 체계와 규정을 챙겨야 하는 일'],
+  편인: ['혼자 깊게 파고드는 기획·연구 업무', '남들이 생각 못한 아이디어를 내는 일'],
+  정인: ['교육·자격 준비나 윗사람의 추천', '결재와 문서 처리가 많은 업무'],
+};
+const MONEY_IN = {
+  정재: ['성과급이나 고정 수입이 느는 일', '꾸준히 모은 돈이 불어나는 흐름'], 편재: ['예상 밖의 목돈이나 투자 수익', '큰 거래에서 생기는 이익'],
+  식신: ['부업이나 재능으로 생기는 작은 수입', '하던 일에서 덤으로 들어오는 돈'], 상관: ['재능을 살린 부수입 기회', '아이디어가 돈이 되는 일'],
+  정관: ['월급 인상이나 수당 같은 안정적인 수입', '공식적인 보상과 정산'], 편관: ['책임이 커지면서 따라오는 보상', '힘든 일을 맡은 대가'],
+  정인: ['부모나 윗사람의 도움, 또는 환급금', '문서로 들어오는 돈'], 편인: ['생각지 못한 곳에서 들어오는 돈', '배운 것을 활용한 수입'],
+  비견: ['동료와 함께 벌어들이는 수입', '함께한 일의 몫'], 겁재: ['경쟁 끝에 따내는 수입', '발 빠르게 잡은 기회의 몫'],
+};
+const MONEY_OUT = {
+  겁재: ['돈을 빌려 달라는 부탁이나 나눠 써야 할 돈', '충동적인 큰 지출'], 비견: ['지인과 나눠 내는 비용', '모임과 어울림에 쓰는 돈'],
+  편재: ['큰돈이 들어왔다 나가는 흐름', '욕심이 앞선 투자 지출'], 정재: ['꼭 필요한 생활비와 고정비', '미뤄 둔 살림 지출'],
+  식신: ['먹고 즐기는 데 쓰는 돈', '여가와 취미 지출'], 상관: ['자기계발이나 꾸밈에 쓰는 돈', '기분에 따라 쓰는 돈'],
+  편관: ['세금·과태료·수리비 같은 갑작스러운 지출', '책임 때문에 쓰게 되는 돈'], 정관: ['경조사 같은 체면 지출', '격식을 차리는 데 드는 돈'],
+  편인: ['배움이나 취미에 쓰는 돈', '정리하지 못한 자잘한 구독·지출'], 정인: ['계약금이나 서류 관련 비용', '집안 어른을 챙기는 지출'],
+};
+const PEOPLE_GOOD = [
+  ['동료·친구와의 즐거운 모임', '오랜 친구와 다시 가까워지는 일'], ['후배나 아랫사람과 가까워지는 일', '내 말에 힘이 실리는 대화'],
+  ['거래처나 외부 사람과의 실속 있는 만남', '도움 되는 정보를 주는 사람'], ['상사·윗사람에게 인정받는 일', '조직 안에서 내 편이 생기는 일'],
+  ['부모나 어른과 마음을 나누는 대화', '나를 이끌어 주는 사람과의 인연'],
+];
+const PEOPLE_BAD = [
+  ['친구·동료와의 은근한 경쟁심', '모임에서의 말다툼'], ['아랫사람에게 한 말이 날카롭게 들리는 상황', '솔직함이 지나쳐 생기는 오해'],
+  ['이해관계가 얽힌 만남', '돈이 얽힌 부탁'], ['상사와의 의견 차이', '평가를 두고 생기는 서운함'],
+  ['어른의 간섭이나 잔소리', '가족 사이의 기대와 부담'],
+];
+const CAL_NOTE = {
+  1: '새해 목표를 세우고 연봉·성과급 이야기가 오가는 달', 2: '설 연휴와 인사 시즌이 겹치는 달', 3: '인사이동과 새 학기가 시작되는 달',
+  4: '상반기 중간 점검이 있는 달', 5: '가정의 달이라 경조사·선물 지출이 많은 달', 6: '상반기를 마감하는 달',
+  7: '휴가 계획과 하반기 준비가 겹치는 달', 8: '휴가철이 끝나고 하반기가 본격 시작되는 달', 9: '추석 연휴로 가족 행사와 지출이 많은 달',
+  10: '하반기 성과 평가를 준비하는 달', 11: '연말 평가와 내년 계획을 세우는 달', 12: '송년 모임과 한 해 정산이 몰리는 달',
+};
+const CAL_HOOK = {
+  work: { 1: '새해 업무 계획을 짜면서', 3: '인사이동 시즌에', 4: '상반기 중간 점검에서', 6: '상반기 마감 과정에서', 10: '하반기 평가를 앞두고', 11: '연말 평가 시즌에', 12: '한 해를 마무리하며' },
+  money: { 2: '설 연휴 비용과 함께', 5: '가정의 달 지출과 겹쳐', 7: '휴가 비용과 맞물려', 9: '추석 비용과 겹쳐', 12: '송년 모임이 몰리는 시기에' },
+  moneyIn: { 1: '연초 성과급·연봉 조정과 맞물려', 7: '상반기 성과 보상과 함께', 12: '연말 성과 보상과 맞물려', 2: '연말정산 환급 시기와 겹쳐' },
+  people: { 2: '설 연휴 가족 모임에서', 5: '가정의 달 가족 행사에서', 9: '추석 가족 모임에서', 12: '송년 모임에서', 3: '새로 바뀐 사람들 사이에서' },
+};
+const KW = { work: ['평가', '성과', '마감', '책임'], move: ['변화', '기회', '이동'], money: ['부수입', '지출', '목돈', '저축'], people: ['인연', '모임', '대화', '갈등'], health: ['휴식', '컨디션', '리듬'], doc: ['계약', '서류', '자격'] };
+const pick2 = (arr, Y, m, salt) => arr[(Y * 13 + m * 7 + salt) % arr.length];
+const endP = (np, past, fut) => [`${josa(np, '이', '가')} ${past}`, `${josa(np, '이', '가')} ${fut}`];
+
+function dayPillarOf(y, m, d) { const jdn = Math.round(Date.UTC(y, m - 1, d) / 864e5 + 2440588); return mod(jdn + 49, 60); }
+function monthDays(r, Y, m) {
+  const j0 = jieDateOf(Y, m), nm = m === 12 ? [Y + 1, 1] : [Y, m + 1], j1 = jieDateOf(nm[0], nm[1]);
+  const start = Date.UTC(Y, j0.m - 1, j0.d), end = Date.UTC(nm[0], j1.m - 1, j1.d);
+  const dB = r.pillars[1].b, ds = r.dayStem, out = [];
+  for (let t = start; t < end; t += 864e5) {
+    const dt = new Date(t), y = dt.getUTCFullYear(), mm = dt.getUTCMonth() + 1, dd = dt.getUTCDate();
+    const idx = dayPillarOf(y, mm, dd), s = idx % 10, b = idx % 12, god = tenGod(ds, s);
+    let sc = 0;
+    if (elOfStem(s) === r.yong) sc += 3; if (elOfBr(b) === r.yong) sc += 1.5;
+    if (BHAP_PAIRS.includes(pairKey(b, dB))) sc += 3; else if (b % 4 === dB % 4 && b !== dB) sc += 2;
+    const clash = mod(b - dB, 12) === 6; if (clash) sc -= 4;
+    if (HYEONG_P.includes(pairKey(b, dB))) sc -= 2;
+    if (god === '겁재') sc -= 1;
+    out.push({ y, m: mm, d: dd, idx, god, sc, clash });
+  }
+  return out;
+}
+const dlabel = (x, Y) => `${x.m}/${x.d}`;
 function monthEvents(r, inp, Y, m) {
   const a = monthAnalysis(r, inp, Y, m), S = a.S;
   const { X } = monthRaw(r, inp, Y, m);
   const ds = r.dayStem, sg = tenGod(ds, a.s), bg = tenGod(ds, brMainStem(a.b)), G = [sg, bg];
-  const has = n => G.includes(n), grp = g => G.some(x => GROUP[x] === g);
-  const C = []; // [강도, 분류, 과거형, 미래형]
-  const add = (k, cat, past, fut) => C.push({ k, cat, past, fut });
-  if (S.perf >= 60) add(S.perf - 50, 'work', '일에서 성과가 눈에 띄거나 칭찬·인정을 받는 일이 있었을 수 있어요.', '일에서 성과가 드러나고 인정받을 가능성이 커요.');
-  if (S.perf <= 40) add(50 - S.perf, 'work', '노력에 비해 평가가 아쉽게 느껴지는 일이 있었을 수 있어요.', '노력에 비해 평가가 늦게 따라올 수 있어요. 한 일을 기록해 두세요.');
-  if (S.stress >= 60) add(S.stress - 50, 'work', '일이 몰리거나 마감에 쫓겨 바빴을 가능성이 커요.', '일이 몰리고 마감 압박이 커질 수 있어요.');
-  if (S.rel >= 60) add(S.rel - 50, 'people', '도움을 주는 사람(상사·동료·지인)과의 좋은 인연이 있었을 수 있어요.', '도움을 주는 사람을 만나거나 협력이 잘 풀릴 가능성이 커요.');
-  if (S.rel <= 40) add(50 - S.rel, 'people', '상사·동료와 의견 충돌이나 오해가 있었을 수 있어요.', '상사·동료와 의견이 부딪히기 쉬워요. 말은 한 번 더 걸러서.');
-  if (S.change >= 60) add(S.change - 50, 'move', X.flags.move ? '이동·출장·이사 같은 움직임이 있었을 수 있어요.' : '부서·역할·업무 환경이 바뀌는 소식이 있었을 수 있어요.', X.flags.move ? '이동·출장·이사처럼 자리가 움직일 일이 생기기 쉬워요.' : '부서·역할·업무 환경에 변화 소식이 생기기 쉬워요.');
-  if (S.change >= 55 && S.newp >= 60) add(S.newp - 48, 'move', '이직 제안이나 새로운 기회에 대한 연락이 있었을 수 있어요.', '이직 제안이나 새로운 기회 연락이 올 수 있어요.');
-  if (S.stay >= 62 && S.change < 50) add(S.stay - 52, 'work', '지금 자리에서 신뢰가 쌓이고 안정감을 느꼈을 수 있어요.', '지금 자리에서 신뢰가 쌓이고 안정되는 흐름이에요.');
-  if (S.inc >= 60) { const t = has('편재') ? ['예상 못한 수입이나 투자 수익', '예상 못한 수입이나 투자 기회'] : grp(1) ? ['부업·재능으로 들어오는 돈', '부업·재능으로 들어오는 돈'] : has('정재') ? ['성과급이나 고정 수입이 느는 일', '성과급이나 고정 수입이 느는 일'] : ['수입이 느는 일', '수입이 느는 일']; add(S.inc - 50, 'money', `${t[0]}이 있었을 수 있어요.`, `${t[1]}이 생길 가능성이 커요.`); }
-  if (S.inc <= 40) add(50 - S.inc, 'money', '들어올 돈이 늦어지거나 수입이 줄었다고 느꼈을 수 있어요.', '수입이 줄거나 들어올 돈이 늦어질 수 있어요.');
-  if (S.spd >= 60) add(S.spd - 50, 'money', '경조사·수리·쇼핑 같은 예상 밖 지출이 있었을 수 있어요.', '경조사·수리·쇼핑 같은 예상 밖 지출이 생기기 쉬워요.');
-  if (has('겁재')) add(9, 'money', '지인과의 돈 문제나 나눠 써야 할 돈이 있었을 수 있어요.', '지인 돈거래·보증 부탁이 올 수 있어요. 원칙대로 거절하세요.');
-  if (X.flags.dayClash) add(10, 'health', '생활 리듬이 흔들리거나 가까운 사람과 감정이 부딪혔을 수 있어요.', '생활 리듬이 흔들리거나 가까운 사람과 감정이 부딪히기 쉬워요.');
-  if (X.flags.monthHap) add(8, 'work', '직장에서 협력이나 계약이 잘 맺어지는 일이 있었을 수 있어요.', '직장에서 협력·계약이 잘 맺어질 가능성이 커요.');
-  if (has('정인') || has('편인')) add(7, 'doc', '문서·계약·자격·교육과 관련된 일이 있었을 수 있어요.', '문서·계약·자격·교육과 관련된 일이 생기기 쉬워요.');
-  if (has('편관') && r.ratio < 0.5) add(8, 'health', '외부 압박이나 책임 때문에 몸과 마음이 지쳤을 수 있어요.', '외부 압박이 커져 피로가 쌓이기 쉬워요. 휴식을 먼저 챙기세요.');
-  const DH = [9, 6, 3, 0], dB = r.pillars[1].b;
-  if (BHAP_PAIRS.includes(pairKey(a.b, dB)) || a.b === DH[dB % 4] || a.b === DH[r.pillars[3].b % 4]) add(7, 'people', '새로운 만남이 있거나 가까운 관계가 깊어졌을 수 있어요.', '새로운 만남이나 가까운 관계가 깊어질 가능성이 있어요.');
+  const C = [];
+  const add = (k, cat, pair, kw) => C.push({ k, cat, past: pair[0], fut: pair[1], kw });
+  const hook = (cat) => (CAL_HOOK[cat] && CAL_HOOK[cat][m]) ? CAL_HOOK[cat][m] + ' ' : '';
+  // 직업: 천간(겉으로 드러나는 일) 기운으로 사건 종류 결정, 점수로 방향
+  const wNP = pick2(WORK_NP[sg], Y, m, 1);
+  if (S.perf >= 58) add(S.perf - 48, 'work', endP(hook('work') + wNP, `있었고, 그 덕에 평가가 좋아졌을 수 있어요.`, `생기고, 잘 해내면 평가로 이어지기 쉬워요.`), '성과');
+  else if (S.stress >= 60) add(S.stress - 50, 'work', endP(hook('work') + wNP, `생기면서 일이 몰려 바빴을 수 있어요.`, `생기면서 일이 몰리기 쉬워요. 우선순위부터 정해 두세요.`), '마감');
+  else if (S.perf <= 42) add(52 - S.perf, 'work', endP(hook('work') + wNP, `있었지만 노력만큼 인정받지 못했다고 느꼈을 수 있어요.`, `있겠지만 평가는 늦게 따라와요. 한 일을 기록으로 남기세요.`), '인내');
+  else add(4, 'work', endP(hook('work') + wNP, `있었지만 큰 굴곡 없이 지나갔을 거예요.`, `있겠지만 무난하게 지나갈 흐름이에요.`), '꾸준함');
+  // 이동·변화
+  if (S.change >= 58) {
+    const np = X.flags.move ? pick2(['출장·이동이 잦아지는 일', '근무지나 거처를 옮기는 이야기', '먼 곳과 연결되는 일'], Y, m, 2)
+      : X.flags.monthClash ? pick2(['부서·조직 개편 소식', '하던 일의 방식이 확 바뀌는 상황'], Y, m, 3)
+        : pick2(['역할이나 담당 업무의 변화', '새로운 시도를 해 보고 싶은 마음'], Y, m, 4);
+    add(S.change - 48, 'move', endP(np, '있었을 수 있어요.', '생기기 쉬워요.'), X.flags.move ? '이동' : '변화');
+    if (S.newp >= 60) add(S.newp - 50, 'move', endP(pick2(['다른 곳에서의 제안이나 연락', '조건이 더 나은 자리에 대한 정보'], Y, m, 5), '왔을 수 있어요.', '올 수 있어요. 바로 답하기보다 조건을 따져 보세요.'), '기회');
+  } else if (S.stay >= 62) add(S.stay - 54, 'move', endP(pick2(['지금 자리에서 쌓인 신뢰', '맡은 일에 대한 안정감'], Y, m, 6), '커졌을 거예요.', '커지는 달이에요. 움직이기보다 다지기 좋아요.'), '안정');
+  // 재물: 수입이 강한 달은 들어오는 돈, 지출이 강한 달은 나가는 돈, 약한 달은 줄어드는 돈 — 그달 기운 종류로 구체화
+  {
+    const inG = ['정재', '편재', '식신', '상관'].includes(bg) ? bg : ['정재', '편재', '식신', '상관'].includes(sg) ? sg : bg;
+    const outG = G.includes('겁재') ? '겁재' : G.includes('편관') ? '편관' : bg;
+    const H = hook('money'), HI = hook('moneyIn');
+    if (S.inc >= 58 && S.spd < 60) add(S.inc - 48, 'money', endP(HI + pick2(MONEY_IN[inG], Y, m, 7), '있어 지갑이 두둑해졌을 수 있어요.', '생기기 쉬워요. 들어온 돈은 바로 따로 떼어 두세요.'), inG === '편재' ? '목돈' : '부수입');
+    else if (S.inc >= 58) add(S.inc - 48, 'money', [`${josa(HI + pick2(MONEY_IN[inG], Y, m, 7), '이', '가')} 있었지만, ${josa(pick2(MONEY_OUT[outG], Y, m, 8), '도', '도')} 함께 생겨 크게 남지는 않았을 수 있어요.`, `${josa(HI + pick2(MONEY_IN[inG], Y, m, 7), '이', '가')} 생기지만, ${josa(pick2(MONEY_OUT[outG], Y, m, 8), '도', '도')} 함께 생기기 쉬워요. 들어오는 즉시 나눠 두세요.`], '들고 남');
+    else if (S.spd >= 60 || G.includes('겁재')) add(Math.max(S.spd - 50, 9), 'money', endP(H + pick2(MONEY_OUT[outG], Y, m, 8), '생겨 돈이 꽤 나갔을 수 있어요.', '생기기 쉬워요. 이달 예산을 미리 정해 두세요.'), outG === '겁재' ? '돈거래' : '지출');
+    else if (S.inc <= 42) add(52 - S.inc, 'money', [`${H}들어올 돈이 늦어지거나 줄어들었을 수 있어요.`, `${H}들어올 돈이 늦어지거나 줄 수 있어요. 고정비를 먼저 점검하세요.`], '절약');
+  }
+  // 관계: 지지 기운(곁에 있는 사람) + 일지 합충 — 좋을 때와 나쁠 때 다른 표현
+  {
+    const dB = r.pillars[1].b, gi = GROUP[bg], H = hook('people');
+    if (X.flags.dayClash) add(11, 'people', endP(H + pick2(PEOPLE_BAD[gi], Y, m, 9), '있었고, 사소한 말에 감정이 부딪혔을 수 있어요.', '생기기 쉬워요. 감정이 올라오면 하루 묵히고 답하세요.'), '감정');
+    else if (S.rel >= 58 || BHAP_PAIRS.includes(pairKey(a.b, dB))) add(Math.max(S.rel - 48, 8), 'people', endP(H + pick2(PEOPLE_GOOD[gi], Y, m, 10), '있었고, 든든한 힘이 됐을 수 있어요.', '생기기 쉬워요. 고마운 마음은 바로 표현하세요.'), '인연');
+    else if (S.rel <= 42) add(52 - S.rel, 'people', endP(H + pick2(PEOPLE_BAD[gi], Y, m, 11), '있어 마음이 불편했을 수 있어요.', '생기기 쉬워요. 말은 한 번 더 걸러서 하세요.'), '갈등');
+  }
+  // 몸·마음: 그달 기운이 내 사주에 넘치는 기운인지, 도움 되는 기운인지
+  const tot = r.counts.reduce((x, y) => x + y, 0), mEl = elOfBr(a.b);
+  if (r.counts[mEl] / tot >= 0.37) add(8, 'health', [`이미 많은 ${EL_PLAIN[mEl]} 기운이 더해져 ${EL_HEALTH[mEl].split(',')[0]} 쪽이 피곤했을 수 있어요.`, `이미 많은 ${EL_PLAIN[mEl]} 기운이 더해져 ${EL_HEALTH[mEl].split(',')[0]} 쪽 컨디션을 챙겨야 해요.`], '컨디션');
+  else if (mEl === r.yong) add(6, 'health', [`도움이 되는 ${EL_PLAIN[mEl]} 기운이 들어와 몸과 마음이 비교적 가벼웠을 거예요.`, `도움이 되는 ${EL_PLAIN[mEl]} 기운이 들어와 컨디션을 회복하기 좋은 달이에요.`], '회복');
+  else if (S.stress >= 64) add(S.stress - 56, 'health', ['쌓인 피로 때문에 잠이 부족했을 수 있어요.', '피로가 쌓이기 쉬워요. 잠자는 시간부터 지키세요.'], '휴식');
+  // 문서
+  if (['정인', '편인'].includes(sg) || ['정인', '편인'].includes(bg)) add(7, 'doc', endP(pick2(['계약서·서류를 챙길 일', '자격증이나 교육을 신청할 일', '집이나 차와 관련된 서류 일'], Y, m, 9), '있었을 수 있어요.', '생기기 쉬워요. 날짜와 내용을 꼼꼼히 확인하세요.'), '서류');
   C.sort((x, y) => y.k - x.k);
   const seen = new Set(), ev = [];
-  C.forEach(c => { if (ev.length < 4 && !(seen.has(c.cat) && ev.length >= 2)) { ev.push(c); seen.add(c.cat); } });
-  if (!ev.length) ev.push({ k: 0, cat: 'work', past: '큰 굴곡 없이 평소처럼 지나갔을 가능성이 커요.', fut: '큰 굴곡 없이 평소 흐름이 이어질 가능성이 커요.' });
+  C.forEach(c => { if (!seen.has(c.cat) && ev.length < 5) { ev.push(c); seen.add(c.cat); } });
+  const kws = ev.slice(0, 3).map(e => e.kw || EV_CAT[e.cat][0]);
+  // 날짜
+  const days = monthDays(r, Y, m);
+  const good = [...days].sort((x, y) => y.sc - x.sc).slice(0, 3).sort((x, y) => (x.m - y.m) || (x.d - y.d));
+  const bad = days.filter(x => x.clash).slice(0, 2);
+  const deal = days.filter(x => ['정관', '정인', '정재'].includes(x.god) && x.sc >= 1 && !x.clash).slice(0, 2);
   const total = Math.round((a.career + a.money + (100 - S.stress)) / 3);
-  return { Y, m, a, ev, total, todo: a.todo, care: a.care };
+  return { Y, m, a, ev, total, todo: a.todo, care: a.care, cal: CAL_NOTE[m], kws, good, bad, deal };
 }
 function tlMonths() {
   const now = new Date(); let Y = now.getFullYear(), m = now.getMonth() + 1;
@@ -3548,7 +3652,10 @@ function renderTimeline() {
     const [l, lab] = lv(x.total), jie = jieDateOf(x.Y, x.m), log = logs[tlKey(x)] || {};
     h += `<div class="tl-card ${x.rel}" data-k="${tlKey(x)}">
       <div class="tl-h"><div><span class="tl-tag">${x.rel === 'past' ? '지난 달' : x.rel === 'now' ? '이번 달' : '다가올 달'}</span><b>${lbl(x)}</b><span class="plain">${ganjiKo(x.a.idx)}월 · ${jie.m}/${jie.d} ${jie.name}부터</span></div><span class="badge lv${l}">${x.total} · ${lab}</span></div>
+      <div class="tl-cal"><b>${x.m}월</b>은 ${x.cal}이에요.</div>
+      <div class="tl-kw">${x.kws.map(k => `<span>#${k}</span>`).join('')}</div>
       <ul class="tl-ev">${x.ev.map(e => `<li><span class="tl-c" style="background:${EV_CAT[e.cat][1]}">${EV_CAT[e.cat][0]}</span>${x.rel === 'past' ? e.past : e.fut}</li>`).join('')}</ul>
+      <div class="tl-days"><div><span>${x.rel === 'past' ? '좋았을 날' : '좋은 날'}</span>${x.good.map(d => dlabel(d)).join(' · ')}</div>${x.deal.length ? `<div><span>계약·면접</span>${x.deal.map(d => dlabel(d)).join(' · ')}</div>` : ''}${x.bad.length ? `<div class="bad"><span>${x.rel === 'past' ? '부딪혔을 날' : '조심할 날'}</span>${x.bad.map(d => dlabel(d)).join(' · ')}</div>` : ''}</div>
       ${x.rel === 'past' ? `<div class="tl-log"><textarea placeholder="실제로 있었던 일을 짧게 적어 보세요" data-k="${tlKey(x)}">${esc(log.note || '')}</textarea><div class="tl-mt">${[['hit', '맞음'], ['near', '비슷'], ['miss', '다름']].map(([k, t]) => `<button type="button" data-m="${k}" class="${log.match === k ? 'on ' + k : ''}">${t}</button>`).join('')}</div></div>`
         : `<div class="tl-prep"><b>${x.rel === 'now' ? '이번 달' : '이 달'} 준비</b>${x.todo}<br><span class="plain">조심: ${x.care}</span></div>`}
     </div>`;
