@@ -567,13 +567,19 @@ textarea::placeholder,input::placeholder{color:#a39a8e;opacity:1}
 @media(max-width:600px){.dy-top{gap:4px;flex-wrap:nowrap}.dy-top button{padding:6px 8px;font-size:13px;white-space:nowrap}.dy-top input{flex:1;min-width:0;padding:6px 4px}.dy-main{grid-template-columns:1fr}.dy-week{gap:3px}.dy-w{padding:6px 0}.dy-w .gz{font-size:10px}}
 .ver-link{display:inline-block;margin-top:4px;font-size:12px;color:var(--accent);font-weight:700;text-decoration:none}
 .ver-link:hover{text-decoration:underline}
+.vtabs{display:flex;gap:6px;margin:0 0 14px;padding:5px;background:var(--card);border:1px solid var(--line);border-radius:12px;position:sticky;top:6px;z-index:50;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.vtabs a{flex:1;min-height:44px;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:8px;text-decoration:none;color:var(--sub);font-weight:700;font-size:15px;line-height:1.2;padding:6px 8px;text-align:center}
+.vtabs a small{font-weight:500;font-size:12px;margin-top:2px;opacity:.85}
+.vtabs a.on{background:var(--accent);color:#fff}
+.vtabs a:not(.on):hover{background:var(--paper);color:var(--ink)}
 </style>
 </head>
 <body>
 <div class="wrap">
+<nav class="vtabs" aria-label="버전 선택"><a href="index.html" class="on" aria-current="page">전체 분석<small>항목별 자세히 보기</small></a><a href="report/index.html">10장 리포트<small>한 편으로 읽기</small></a></nav>
 <header>
   <div><h1>사주 명식 분석기<small>四柱八字</small></h1></div>
-  <div class="tag">타고난 성향 · 직업운 · 이직운 · 재물운<br><a class="ver-link" href="https://byeong0201-dot.github.io/saju/report/" target="_blank" rel="noopener">10장 리포트 버전 보기 →</a></div>
+  <div class="tag">타고난 성향 · 직업운 · 이직운 · 재물운</div>
 </header>
 
 <section class="card">
