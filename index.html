@@ -537,6 +537,27 @@ textarea::placeholder,input::placeholder{color:#a39a8e;opacity:1}
 .site-mode .site-note{display:block}
 .site-mode footer{padding-bottom:30px}
 @media(max-width:440px){.wrap{padding:18px 10px 60px}.card{padding:16px 12px}.myeong{grid-template-columns:38px repeat(4,minmax(0,1fr))}.myeong>div{padding:6px 2px}.glyph{width:48px;height:48px;font-size:27px;border-radius:10px}.glyph small{font-size:9px;right:4px;bottom:2px}.myeong .lbl{font-size:10px}.myeong .rh{font-size:10px}.myeong .ch{font-size:12px}.god{font-size:11px}.hid{font-size:11px;letter-spacing:0}h1{font-size:24px}}
+.dy-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.dy-top input{width:auto;padding:6px 10px}
+.dy-top button{padding:6px 12px}
+.dy-main{display:grid;grid-template-columns:150px 1fr;gap:14px;align-items:start}
+.dy-score{border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center;background:#fff}
+.dy-score .dy-d{font-size:13px;color:var(--sub)}
+.dy-score .dy-n{font-family:'Noto Serif KR',serif;font-size:40px;font-weight:800;line-height:1.1;margin:4px 0}
+.dy-score .dy-gz{font-size:12px;color:var(--sub);margin-top:4px}
+.dy-theme{font-family:'Noto Serif KR',serif;font-size:16px;font-weight:700;margin:0 0 6px}
+.dy-ev{list-style:none;padding:0;margin:8px 0 0;font-size:13px;line-height:1.5}
+.dy-ev li{padding:5px 9px;border-radius:8px;background:#f6f0e4;margin-top:5px}
+.dy-ev li.good{background:#eef8f1}.dy-ev li.bad{background:#fdf3ea}
+.dy-luck{font-size:13px;margin-top:8px;padding:7px 9px;border-radius:8px;background:#f6f0e4;line-height:1.5}
+.dy-week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:16px}
+.dy-w{border:1px solid var(--line);border-radius:10px;padding:7px 2px;text-align:center;background:#fff;cursor:pointer;font:inherit;color:inherit}
+.dy-w.on{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent) inset}
+.dy-w .wd{font-size:11px;color:var(--sub)}.dy-w .dd{font-weight:800;font-size:14px}
+.dy-w .gz{font-size:11px;color:var(--sub)}.dy-w .dy-sc{font-weight:800;font-size:15px;margin-top:2px}
+.dy-w .dy-st{display:block;font-size:10px;color:var(--accent);font-weight:700;min-height:13px}
+.dy-w.sun .wd{color:#c0392b}.dy-w.sat .wd{color:#2a62b0}
+@media(max-width:600px){.dy-top{gap:4px;flex-wrap:nowrap}.dy-top button{padding:6px 8px;font-size:13px;white-space:nowrap}.dy-top input{flex:1;min-width:0;padding:6px 4px}.dy-main{grid-template-columns:1fr}.dy-week{gap:3px}.dy-w{padding:6px 0}.dy-w .gz{font-size:10px}}
 </style>
 </head>
 <body>
@@ -611,6 +632,20 @@ textarea::placeholder,input::placeholder{color:#a39a8e;opacity:1}
     <h2><span class="no">6</span>더 알아두면 좋은 이야기</h2>
     <p class="legend" style="margin-top:-6px">묻지 않아도 알아 두면 좋은 내용을 사주 전체에서 골라 정리했어요.</p>
     <div id="insights"></div>
+  </section>
+
+  <section class="card" id="dayCard">
+    <h2><span class="no">7</span>오늘의 운세 · 하루 흐름</h2>
+    <p class="legend" style="margin-top:-6px">날마다 바뀌는 그날의 기운(일진)을 내 사주에 비춰 하루 흐름을 보여줘요. 날짜를 바꿔 다른 날도 볼 수 있어요.</p>
+    <div class="dy-top">
+      <button type="button" class="ghost" data-dd="-1">◀ 전날</button>
+      <input type="date" id="dyDate" min="1900-01-01" max="2100-12-31">
+      <button type="button" class="ghost" data-dd="0">오늘</button>
+      <button type="button" class="ghost" data-dd="1">다음날 ▶</button>
+    </div>
+    <div id="dyOut"></div>
+    <div class="dy-week" id="dyWeek"></div>
+    <p class="legend">점수는 그달의 흐름을 바탕으로 그날 기운이 더하고 빼는 정도를 계산한 값이에요(보통 = 50). 하루 운은 변동이 크고 실제 일은 내 선택에 따라 달라지니, 하루를 계획할 때 가볍게 참고하세요.</p>
   </section>
 
   <section class="card" id="tlCard">
@@ -1438,6 +1473,7 @@ function render(inp) {
   if (!$('ys').value) $('ys').value = nowY;
   renderFun();
   renderInsights();
+  $('dyDate').value = ''; renderDay();
   renderTimeline();
   $('sitOut').innerHTML = ''; sitStatus();
   renderYears();
@@ -1672,6 +1708,107 @@ function detailCell(head, kind, a, total, badge, lvl, summary) {
   const hideSubs = kind === 'child' && a.age < 22;
   return `<div><span class="cell-h">${head}</span><div class="sc"><div class="tr"><div class="fl" style="width:${total}%;background:${LVCOL[lvl]}"></div></div><span class="n">${total}</span></div><span class="badge lv${lvl}">${badge}</span><div class="cm">${summary}</div>${hideSubs ? '' : `<div class="mbox">${subs}</div>`}</div>`;
 }
+// ===== 오늘의 운세 (일진) =====
+const WEEK_K = ['일', '월', '화', '수', '목', '금', '토'];
+const DAY_GWIN = { 0: [1, 7], 4: [1, 7], 6: [1, 7], 1: [0, 8], 5: [0, 8], 2: [11, 9], 3: [11, 9], 7: [2, 6], 8: [5, 3], 9: [5, 3] };
+const DAY_THEME = [
+  '내 뜻대로 밀고 나가고 싶은 날이에요. 주도적으로 움직이되 고집과 경쟁심은 조금 내려놓으세요.',
+  '아이디어와 말솜씨가 살아나는 날이에요. 기획·발표·글쓰기처럼 나를 표현하는 일에 좋아요.',
+  '돈과 성과에 눈이 가는 날이에요. 실속 있는 일을 챙기기 좋고, 충동구매는 조심하세요.',
+  '책임과 규칙이 강조되는 날이에요. 맡은 일을 꼼꼼히 마무리하면 신뢰가 쌓여요.',
+  '배우고 생각을 정리하기 좋은 날이에요. 공부·계획 세우기·도움 요청이 잘 풀려요.',
+];
+const DAY_TODO = {
+  perf: '미뤄 둔 보고나 결과물을 내기 좋아요. 한 일이 눈에 띄기 쉬워요.',
+  rel: '사람을 만나고 연락하기 좋아요. 부탁이나 협조 요청이 잘 통해요.',
+  inc: '돈 관련 일(정산·견적·계약 검토)을 처리하기 좋아요.',
+  newp: '새로운 제안이나 정보를 알아보기 좋아요.',
+  calm: '마음의 여유가 있는 날이에요. 밀린 일을 차분히 정리해 보세요.',
+};
+const DAY_CARE = {
+  stress: '일이 몰리기 쉬워요. 꼭 할 일 세 가지만 정하고 나머지는 미루세요.',
+  spd: '지갑이 쉽게 열려요. 계획에 없던 구매는 하루 미뤄 보세요.',
+  relLow: '말이 엇갈리기 쉬워요. 중요한 내용은 글로 남기세요.',
+  incLow: '돈 결정은 서두르지 말고 한 번 더 확인하세요.',
+  perfLow: '애쓴 만큼 티가 덜 나는 날이에요. 결과보다 기록을 남겨 두세요.',
+};
+const ymdStr = (Y, m, d) => `${Y}-${pad(m)}-${pad(d)}`;
+const parseYmd = v => { const [Y, m, d] = (v || '').split('-').map(Number); return Y && m && d ? { Y, m, d } : null; };
+const todayYmd = () => { const n = new Date(); return { Y: n.getFullYear(), m: n.getMonth() + 1, d: n.getDate() }; };
+const addDays = (o, k) => { const t = new Date(Date.UTC(o.Y, o.m - 1, o.d) + k * 864e5); return { Y: t.getUTCFullYear(), m: t.getUTCMonth() + 1, d: t.getUTCDate() }; };
+const dayIdxOf = o => mod(Math.round(Date.UTC(o.Y, o.m - 1, o.d) / 864e5 + 2440588) + 49, 60);
+function dayRaw(r, inp, idx) {
+  const ds = r.dayStem, s = idx % 10, b = idx % 12;
+  return rawSubs(r, inp, [{ god: tenGod(ds, s), w: 0.8, el: elOfStem(s) }, { god: tenGod(ds, brMainStem(b)), w: 0.5, el: elOfBr(b) }], [{ b, w: 0.6 }]);
+}
+const _dayMean = {}, _dayMonth = {};
+function dayAnalysis(r, inp, o) {
+  const key = [r.dayIdx, inp.y, inp.m, inp.d, inp.gender, inp.timeKnown ? inp.hh * 60 + inp.mi : 'x'].join('|');
+  if (!_dayMean[key]) {
+    const all = []; for (let i = 0; i < 60; i++) all.push(dayRaw(r, inp, i).R);
+    _dayMean[key] = Object.fromEntries(SUBKEYS.map(k => [k, all.reduce((a, x) => a + x[k], 0) / 60]));
+  }
+  // 그날이 속한 사주 달 (절입일 전이면 지난달)
+  let mY = o.Y, mM = o.m;
+  const jie = jieDateOf(o.Y, o.m);
+  if (o.d < jie.d) { mM--; if (mM < 1) { mM = 12; mY--; } }
+  const mk = key + '|' + mY + '-' + mM;
+  if (!_dayMonth[mk]) _dayMonth[mk] = monthAnalysis(r, inp, mY, mM);
+  const MA = _dayMonth[mk], mean = _dayMean[key];
+  const idx = dayIdxOf(o), s = idx % 10, b = idx % 12, X = dayRaw(r, inp, idx);
+  const S = Object.fromEntries(SUBKEYS.map(k => [k, Math.round(clamp(MA.S[k] + (X.R[k] - mean[k]) * CAL[k][1] * 0.8))]));
+  const T = totalsOf(S), calm = 100 - S.stress;
+  const total = Math.round(clamp(50 + ((T.career + T.money + S.rel + calm) / 4 - 50) * 1.4));
+  const god = tenGod(r.dayStem, s);
+  const ev = [];
+  const dB = r.pillars[1].b, mB = r.pillars[2].b;
+  if (idx === r.dayIdx) ev.push(['good', '내가 태어난 날과 같은 기운이 돌아오는 날이에요. 나다운 모습이 잘 드러나요.']);
+  if (DAY_GWIN[r.dayStem].includes(b)) ev.push(['good', '도와주는 사람(귀인)이 나타나기 쉬운 날이에요. 혼자 끙끙대지 말고 물어보세요.']);
+  if (BHAP_PAIRS.includes(pairKey(b, dB))) ev.push(['good', '나와 마음이 잘 맞는 사람을 만나기 쉬운 날이에요. 약속·만남에 좋아요.']);
+  if (mod(b - dB, 12) === 6) ev.push(['bad', '나의 자리와 부딪히는 기운이 들어와요. 계획이 바뀌기 쉬우니 일정에 여유를 두세요.']);
+  if (mod(b - mB, 12) === 6) ev.push(['bad', '일터에 작은 변동이 생기기 쉬운 날이에요. 중요한 결정은 하루 더 생각해 보세요.']);
+  if (elOfStem(s) === r.yong || elOfBr(b) === r.yong) ev.push(['good', `나에게 도움이 되는 ${EL_PLAIN[r.yong]} 기운이 들어오는 날이에요.`]);
+  const goodC = [['perf', S.perf], ['rel', S.rel], ['inc', S.inc], ['newp', S.newp - 3], ['calm', calm - 2]].sort((a, b) => b[1] - a[1]);
+  const todo = goodC[0][1] >= 55 ? DAY_TODO[goodC[0][0]] : '큰 굴곡 없는 하루예요. 하던 일을 꾸준히 이어 가세요.';
+  const careC = [['stress', S.stress], ['spd', S.spd], ['relLow', 100 - S.rel], ['incLow', 100 - S.inc], ['perfLow', 100 - S.perf]].sort((a, b) => b[1] - a[1]);
+  const care = careC[0][1] >= 58 ? DAY_CARE[careC[0][0]] : '특별히 조심할 흐름은 적어요.';
+  return { o, idx, s, b, S, ...T, calm, total, god, theme: DAY_THEME[GROUP[god]], ev, todo, care };
+}
+function renderDay() {
+  if (!last) return;
+  let o = parseYmd($('dyDate').value);
+  if (!o || o.Y < 1900 || o.Y > 2100) { o = todayYmd(); $('dyDate').value = ymdStr(o.Y, o.m, o.d); }
+  const a = dayAnalysis(last, lastInp, o), t = todayYmd();
+  const isToday = o.Y === t.Y && o.m === t.m && o.d === t.d;
+  const wd = WEEK_K[new Date(Date.UTC(o.Y, o.m - 1, o.d)).getUTCDay()];
+  const [tl, tn] = lv(a.total);
+  const row = (name, v, L) => { const [l, lab] = L(v); return `<div class="mo-row"><span class="mo-k">${name}</span>${miniBar(v, LVCOL[l])}<b>${v}</b><span class="badge lv${l}">${lab}</span></div>`; };
+  $('dyOut').innerHTML = `<div class="dy-main">
+    <div class="dy-score"><div class="dy-d">${isToday ? '오늘 · ' : ''}${o.Y}.${pad(o.m)}.${pad(o.d)} (${wd})</div><div class="dy-n" style="color:${LVCOL[tl]}">${a.total}</div><span class="badge lv${tl}">${tn}</span>
+      <div class="dy-gz">${ganjiKo(a.idx)}일 (${ganjiName(a.idx)})<br>${EL_PLAIN[elOfStem(a.s)]}·${EL_PLAIN[elOfBr(a.b)]}의 날</div></div>
+    <div>
+      <p class="dy-theme">${a.theme}</p>
+      ${row('일', a.career, lv)}${row('돈', a.money, lv)}${row('사람', a.S.rel, lv)}${row('여유', a.calm, lv)}
+      <div class="mo-pt"><b>이날 해 보면 좋은 일</b> ${a.todo}</div>
+      <div class="mo-ct"><b>조심할 점</b> ${a.care}</div>
+      ${a.ev.length ? `<ul class="dy-ev">${a.ev.map(([c, x]) => `<li class="${c}">${x}</li>`).join('')}</ul>` : ''}
+      <div class="dy-luck"><b>기운을 채우는 방법</b> ${EL_HELP[last.yong]}</div>
+    </div></div>`;
+  const week = [0, 1, 2, 3, 4, 5, 6].map(k => { const d = addDays(o, k - 3); return { d, a: k === 3 ? a : dayAnalysis(last, lastInp, d) }; });
+  const best = week.reduce((x, y) => y.a.total > x.a.total ? y : x);
+  $('dyWeek').innerHTML = week.map(({ d, a: w }, k) => {
+    const wdN = new Date(Date.UTC(d.Y, d.m - 1, d.d)).getUTCDay(), isT = d.Y === t.Y && d.m === t.m && d.d === t.d;
+    return `<button type="button" class="dy-w ${k === 3 ? 'on' : ''} ${wdN === 0 ? 'sun' : wdN === 6 ? 'sat' : ''}" data-day="${ymdStr(d.Y, d.m, d.d)}"><span class="dy-st">${isT ? '오늘' : w === best.a ? '★' : ''}</span><div class="wd">${WEEK_K[wdN]}</div><div class="dd">${d.m}/${d.d}</div><div class="gz">${ganjiKo(w.idx)}</div><div class="dy-sc" style="color:${LVCOL[lv(w.total)[0]]}">${w.total}</div></button>`;
+  }).join('');
+  last.day = a;
+}
+$('dyDate').onchange = renderDay;
+document.querySelector('#dayCard .dy-top').onclick = e => {
+  const k = e.target.dataset.dd; if (k === undefined) return;
+  const o = +k === 0 ? todayYmd() : addDays(parseYmd($('dyDate').value) || todayYmd(), +k);
+  $('dyDate').value = ymdStr(o.Y, o.m, o.d); renderDay();
+};
+$('dyWeek').onclick = e => { const b = e.target.closest('[data-day]'); if (!b) return; $('dyDate').value = b.dataset.day; renderDay(); };
 // ===== 월별 상세 (현재 달부터 N개월) =====
 const MONTH_TODO = {
   perf: '성과를 정리해 보고하고 평가 면담을 잡기 좋아요.',
