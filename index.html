@@ -593,6 +593,7 @@ textarea::placeholder,input::placeholder{color:#a39a8e;opacity:1}
 .yk-why{font-size:12px;color:var(--sub)}
 .yk-part{margin-top:10px}.yk-part h4{margin:0 0 6px;font-size:14px}.yk-part h4 span{font-weight:500;font-size:12px;color:var(--sub);margin-left:6px}
 .yk-world{padding:10px 12px;border-radius:10px;background:var(--paper)}.yk-world .yk-det{background:var(--card)}
+.yk-chip.yk-fh small,.yk-chip.yk-fl small{padding:0 6px;border-radius:4px;color:#fff;opacity:1}.yk-chip.yk-fh small{background:#2f7d8a}.yk-chip.yk-fl small{background:#5b4a8a}
 .yk-res b{color:#2f6b3a;margin-right:4px}
 .yk-sum{margin-top:12px;padding:10px 12px;border-radius:10px;border:1px dashed var(--line);font-size:14px}.yk-sum>b:first-child{display:block;margin-bottom:4px;color:var(--accent)}
 .yk-sc{margin-left:auto;font-size:12px;color:var(--sub)}.yk-sc b{color:var(--ink)}
@@ -739,7 +740,7 @@ textarea::placeholder,input::placeholder{color:#a39a8e;opacity:1}
       <div class="yq"><button type="button" class="ghost" data-q="-1">작년</button><button type="button" class="ghost" data-q="0">올해</button><button type="button" class="ghost" data-q="1">내년</button></div>
     </div>
     <div id="ykOut"></div>
-    <p class="legend">키워드는 그해의 기운이 나에게 어떤 종류인지, 내 사주 글자와 부딪히거나 합하는지, 이동·인기·귀인 같은 특별한 기운, 10년 흐름의 전환, 연도별 점수를 함께 보고 중요한 순서로 최대 5개를 골랐어요. 초록은 좋은 쪽, 빨강은 조심할 쪽, 노랑은 쓰기에 따라 달라지는 양면이에요. 세상 흐름은 그해 하늘·땅 글자(간지)의 성질과 둘의 관계로 본 명리학의 전통적인 해석이라 실제 뉴스나 사건을 예측한 것이 아니에요. 예상 결과도 점수와 흐름으로 본 "가능성이 큰 쪽"이에요. 실제 사건을 맞히는 예언이 아니라 "이런 일이 오기 쉽다"는 참고용 해석이에요.</p>
+    <p class="legend">키워드는 그해의 기운이 나에게 어떤 종류인지, 내 사주 글자와 부딪히거나 합하는지, 이동·인기·귀인 같은 특별한 기운, 10년 흐름의 전환, 연도별 점수를 함께 보고 중요한 순서로 최대 5개를 골랐어요. 초록은 좋은 쪽, 빨강은 조심할 쪽, 노랑은 쓰기에 따라 달라지는 양면이에요. <b>건강</b>(✚ 청록 표시)과 <b>법·서류</b>(⚖ 보라 표시) 키워드는 다른 분야와 섞이지 않게 따로 구분했어요. 세상 흐름은 그해 하늘·땅 글자(간지)의 성질과 둘의 관계로 본 명리학의 전통적인 해석이라 실제 뉴스나 사건을 예측한 것이 아니에요. 예상 결과도 점수와 흐름으로 본 "가능성이 큰 쪽"이에요. 실제 사건을 맞히는 예언이 아니라 "이런 일이 오기 쉽다"는 참고용 해석이에요.</p>
   </section>
 
   <section class="card" id="finCard">
@@ -3810,7 +3811,12 @@ function yearKeywords(r, inp, Y) {
     const T = YK_PIL[p.key], k = pairKey(b, p.b), lab = `그해 ${BR_H[b]}와 ${PIL_NAME[p.key]}의 ${BR_H[p.b]}`;
     if (mod(b - p.b, 12) === 6) { const [kw, f, tn, d, tip] = T.clash; add(kw, f, tn, { year: 5, month: 7, day: 7, hour: 4 }[p.key], d, tip, lab + '가 부딪힘(충)'); }
     if (BHAP_PAIRS.includes(k)) { const [kw, f, tn, d, tip] = T.hap; add(kw, f, tn, { year: 3, month: 5, day: 6, hour: 3 }[p.key], d, tip, lab + '가 합'); }
-    if (HYEONG_P.includes(k)) add('서류·법·건강 점검', '건강', 'care', p.key === 'day' || p.key === 'month' ? 3 : 1.5, '계약·서류가 꼬이거나, 법적인 일·작은 수술·검진처럼 몸과 서류를 손볼 일이 생기기 쉬운 해예요. 사람 사이에 날 선 말도 오가기 쉬워요.', '건강검진을 미루지 말고, 서명 전에 조항을 한 번 더 확인하세요.', lab + '가 형');
+    if (HYEONG_P.includes(k)) {
+      const hw = p.key === 'day' || p.key === 'month' ? 3 : 1.5;
+      add('법·서류 문제 주의', '법·서류', 'care', hw, '계약·서류가 꼬이거나 소송·분쟁·벌금·행정 처리처럼 법과 관련된 일이 생기기 쉬운 해예요. 사람 사이에 날 선 말이 오가 다툼이 커지기도 해요.', '서명 전에 조항을 한 번 더 읽고, 중요한 약속은 문서로 남기세요. 분쟁이 생기면 혼자 판단하지 말고 전문가와 상의하세요.', lab + '가 형');
+      add('수술·검진 챙기기', '건강', 'care', hw - 0.5, '몸을 손볼 일(작은 수술·시술·치과 치료·다침)이 생기기 쉬운 해예요. 칼·기구를 쓰는 일과 관련이 깊어요.', '건강검진을 미루지 말고, 운동·작업 중 다치지 않게 조심하세요.', lab + '가 형');
+    }
+    if (gS === '상관' && r.pillars.some(q => !q.empty && (q.stemGod === '정관' || q.brGod === '정관'))) add('구설·다툼', '법·서류', 'care', 3.5, '말 한마디가 문제로 번지기 쉬운 해예요. 윗사람·기관과 부딪히거나 계약·약속 문제로 다툼이 생길 수 있어요.', '감정이 올라올 땐 바로 말하지 말고 하루 뒤에 글로 정리해 전하세요.', `그해 ‘상관’이 내 사주의 ‘정관’을 건드림`);
     if (p.key === 'day' && WONJIN.includes(k)) add('서운함·감정 소모', '관계', 'care', 3, '가까운 사람에게 이유 없이 서운해지거나 오해가 쌓이기 쉬운 해예요. 큰 다툼보다 작은 감정이 쌓이는 게 문제예요.', '서운한 건 그때그때 짧게 말하고 넘기세요.', lab + '가 원진');
   });
   // 삼합 완성
@@ -3853,7 +3859,9 @@ function yearKeywords(r, inp, Y) {
   });
   C.sort((a, b) => b.w - a.w);
   const pick = [], perF = {};
-  C.forEach(c => { if (pick.length < 5 && (perF[c.f] || 0) < 2) { pick.push(c); perF[c.f] = (perF[c.f] || 0) + 1; } });
+  const SEP = ['건강', '법·서류'];
+  C.filter(c => !SEP.includes(c.f)).forEach(c => { if (pick.length < 5 && (perF[c.f] || 0) < 2) { pick.push(c); perF[c.f] = (perF[c.f] || 0) + 1; } });
+  SEP.forEach(f => C.filter(c => c.f === f && c.w >= 2).slice(0, 2).forEach(c => pick.push(c)));
   const k1 = pick[0], k2 = pick[1];
   const j = (w, a, b) => josa(w, a, b).slice(-a.length);
   const head = k2 ? `${Y}년은 ‘${k1.kw}’${j(k1.kw, '과', '와')} ‘${k2.kw}’${j(k2.kw, '이', '가')} 큰 줄기인 해예요.` : `${Y}년은 ‘${k1.kw}’${j(k1.kw, '이', '가')} 큰 줄기인 해예요.`;
@@ -3914,6 +3922,7 @@ function ykResult(c, ya) {
     '이동·생활': { good: '옮긴 자리가 생활을 더 편하게 만들어 줘요.', care: '실제로 사는 곳이나 가까운 관계의 모습이 바뀌는 쪽으로 끝나기 쉬워요. 미리 준비하면 좋은 변화가 돼요.', mix: '이사·이동·출장 등 자리 이동이 실제로 이뤄질 가능성이 커요.' },
     '가족': { good: '가족 안에 기쁜 소식이 남는 해가 되기 쉬워요.', care: '가족 일로 신경 쓸 일이 생기지만, 함께 해결하면 오히려 가까워져요.', mix: '가족과 관련한 결정 하나가 내려지는 해로 남아요.' },
     '건강': { good: '몸이 가벼워지는 해로 끝나요.', care: '미리 점검하면 가볍게 지나가고, 미루면 하반기에 신호가 커질 수 있어요.', mix: '생활 습관을 바꾸면 좋은 쪽으로 정리돼요.' },
+    '법·서류': { care: '미리 꼼꼼히 챙기면 작은 불편으로 끝나요. 미루거나 감정적으로 대응하면 일이 길어질 수 있어요.', mix: '서류·계약이 정리되며 마무리되는 해로 남아요.', good: '문서 문제가 깔끔히 정리돼요.' },
     '공부': { good: '합격·자격·계약처럼 문서로 남는 결과가 나오기 쉬워요.', mix: '기한을 정하면 결과물이 남고, 아니면 생각만 많았던 해로 남아요.', care: '준비가 길어지지만 헛되진 않아요.' },
     '마음': { good: '마음이 안정되고 부족하던 부분이 채워진 해로 남아요.', mix: '연말쯤 새 흐름의 방향이 어느 정도 보이게 돼요. 흔들림 뒤에 자리를 잡는 해예요.', care: '마음고생이 있지만 지나고 나면 성장의 해로 기억돼요.' },
     '생활': { good: '즐거운 일이 늘고 작은 부수입이 생기기도 해요.', care: '큰 탈 없이 조심하며 지나가는 해로 끝나기 쉬워요.', mix: '즐거움과 지출이 함께 커지는 해로 남아요.' },
@@ -3942,7 +3951,8 @@ function renderYearKw() {
     const K = yearKeywords(last, lastInp, Y), ya = K.ya;
     h += `<div class="yk-y${Y === nowY ? ' now' : ''}" data-y="${Y}"><div class="yk-head"><b>${Y}년</b><span class="yk-gz">${ganjiKo(K.idx)}년 ${ganjiName(K.idx)}</span><span class="plain">${K.age}세</span>${Y === nowY ? '<span class="yk-now">올해</span>' : ''}<span class="yk-sc">직업 <b>${ya.career}</b> · 재물 <b>${ya.money}</b> · 이직 <b>${ya.transfer}</b></span></div>`;
     const W = yearWorld(Y);
-    const chip = (c, id) => `<button type="button" class="yk-chip ${YK_FIELD_COL[c.tone]}${all ? ' on' : ''}" data-i="${id}" aria-expanded="${all}"><small>${c.f}</small>#${c.kw}</button>`;
+    const fcls = f => f === '건강' ? ' yk-fh' : f === '법·서류' ? ' yk-fl' : '';
+    const chip = (c, id) => `<button type="button" class="yk-chip ${YK_FIELD_COL[c.tone]}${fcls(c.f)}${all ? ' on' : ''}" data-i="${id}" aria-expanded="${all}"><small>${c.f === '건강' ? '건강 ✚' : c.f === '법·서류' ? '법·서류 ⚖' : c.f}</small>#${c.kw}</button>`;
     const det = (c, id) => `<div class="yk-det ${YK_FIELD_COL[c.tone]}" data-i="${id}"${all ? '' : ' hidden'}><div class="yk-dh"><b>#${c.kw}</b><span>${c.f} · ${YK_TONE[c.tone]}</span></div><p>${c.d}</p>${c.res ? `<p class="yk-res"><b>예상 결과</b> ${c.res}</p>` : ''}${c.tip ? `<p class="yk-tip"><b>이렇게 해 보세요</b> ${c.tip}</p>` : ''}<p class="yk-why">근거: ${c.why}</p></div>`;
     h += `<div class="yk-part yk-world"><h4>세상 흐름 <span>모두에게 공통 · ${W.title}</span></h4><div class="yk-chips">${W.items.map((c, i) => chip(c, 'w' + i)).join('')}</div>${W.items.map((c, i) => det(c, 'w' + i)).join('')}</div>`;
     h += `<div class="yk-part"><h4>나에게 <span>내 사주 기준</span></h4><p class="yk-line">${K.head}</p><div class="yk-chips">${K.pick.map((c, i) => chip(c, i)).join('')}</div>${K.pick.map((c, i) => det(c, i)).join('')}</div>`;
