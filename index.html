@@ -593,7 +593,7 @@ textarea::placeholder,input::placeholder{color:#a39a8e;opacity:1}
 .yk-why{font-size:12px;color:var(--sub)}
 .yk-part{margin-top:10px}.yk-part h4{margin:0 0 6px;font-size:14px}.yk-part h4 span{font-weight:500;font-size:12px;color:var(--sub);margin-left:6px}
 .yk-world{padding:10px 12px;border-radius:10px;background:var(--paper)}.yk-world .yk-det{background:var(--card)}
-.yk-chip.yk-fh small,.yk-chip.yk-fl small{padding:0 6px;border-radius:4px;color:#fff;opacity:1}.yk-chip.yk-fh small{background:#2f7d8a}.yk-chip.yk-fl small{background:#5b4a8a}
+.yk-chip.yk-fh small,.yk-chip.yk-fl small{padding:0 6px;border-radius:4px;color:#fff;opacity:1}.yk-chip.yk-fh small{background:#2f7d8a}.yk-chip.yk-fb small{padding:0 6px;border-radius:4px;color:#fff;opacity:1;background:#8a6a1f}.yk-chip.yk-fl small{background:#5b4a8a}
 .yk-res b{color:#2f6b3a;margin-right:4px}
 .yk-sum{margin-top:12px;padding:10px 12px;border-radius:10px;border:1px dashed var(--line);font-size:14px}.yk-sum>b:first-child{display:block;margin-bottom:4px;color:var(--accent)}
 .yk-sc{margin-left:auto;font-size:12px;color:var(--sub)}.yk-sc b{color:var(--ink)}
@@ -740,7 +740,7 @@ textarea::placeholder,input::placeholder{color:#a39a8e;opacity:1}
       <div class="yq"><button type="button" class="ghost" data-q="-1">작년</button><button type="button" class="ghost" data-q="0">올해</button><button type="button" class="ghost" data-q="1">내년</button></div>
     </div>
     <div id="ykOut"></div>
-    <p class="legend">키워드는 그해의 기운이 나에게 어떤 종류인지, 내 사주 글자와 부딪히거나 합하는지, 이동·인기·귀인 같은 특별한 기운, 10년 흐름의 전환, 연도별 점수를 함께 보고 중요한 순서로 최대 5개를 골랐어요. 초록은 좋은 쪽, 빨강은 조심할 쪽, 노랑은 쓰기에 따라 달라지는 양면이에요. <b>건강</b>(✚ 청록 표시)과 <b>법·서류</b>(⚖ 보라 표시) 키워드는 다른 분야와 섞이지 않게 따로 구분했어요. 세상 흐름은 그해 하늘·땅 글자(간지)의 성질과 둘의 관계로 본 명리학의 전통적인 해석이라 실제 뉴스나 사건을 예측한 것이 아니에요. 예상 결과도 점수와 흐름으로 본 "가능성이 큰 쪽"이에요. 실제 사건을 맞히는 예언이 아니라 "이런 일이 오기 쉽다"는 참고용 해석이에요.</p>
+    <p class="legend">키워드는 그해의 기운이 나에게 어떤 종류인지, 내 사주 글자와 부딪히거나 합하는지, 이동·인기·귀인 같은 특별한 기운, 10년 흐름의 전환, 연도별 점수를 함께 보고 중요한 순서로 최대 5개를 골랐어요. 초록은 좋은 쪽, 빨강은 조심할 쪽, 노랑은 쓰기에 따라 달라지는 양면이에요. <b>건강</b>(✚ 청록), <b>법·서류</b>(⚖ 보라), <b>사업</b>(◆ 황토) 키워드는 다른 분야와 섞이지 않게 따로 구분했어요. 사업은 시작·성장·주의·정리 가운데 그해 흐름을 해마다 최소 하나 보여줘요. 세상 흐름은 그해 하늘·땅 글자(간지)의 성질과 둘의 관계로 본 명리학의 전통적인 해석이라 실제 뉴스나 사건을 예측한 것이 아니에요. 예상 결과도 점수와 흐름으로 본 "가능성이 큰 쪽"이에요. 실제 사건을 맞히는 예언이 아니라 "이런 일이 오기 쉽다"는 참고용 해석이에요.</p>
   </section>
 
   <section class="card" id="finCard">
@@ -3846,6 +3846,26 @@ function yearKeywords(r, inp, Y) {
   else if (ya.tLabel === '변동 많음 · 신중히') add('흔들리는 자리', '직업', 'care', 4, `변화의 압력은 큰데 새 자리 조건은 받쳐 주지 않아요. ${ya.trTxt}`, '홧김에 그만두지 말고, 다음 자리를 확정한 뒤 움직이세요.', '연도별 이직운');
   if (ya.S.stress >= 66) add('과로 주의', '건강', 'care', 3 + (ya.S.stress - 60) / 3, `업무 부담 ${ya.S.stress}점으로 일이 몰리기 쉬운 해예요. 몸과 마음이 지치기 전에 쉬는 날을 정해 두는 게 중요해요.`, '휴가 날짜를 연초에 먼저 잡아 두세요.', '업무 부담 점수');
   if (ya.spend >= 68) add('큰 지출', '재물', 'care', 3 + (ya.spend - 60) / 4, `지출 ${ya.spend}점으로 돈 나갈 일(이사·경조사·수리·교육비 등)이 많아지기 쉬운 해예요.`, '비상금을 따로 떼어 두고 할부는 줄이세요.', '지출 점수');
+  // 7) 사업 흐름 (시작 · 성장 · 주의 · 정리)
+  {
+    const G = [gS, gB], dG = ya.du ? [ya.du.stemGod, ya.du.brGod] : [];
+    const hasG = (...n) => G.some(g => n.includes(g)), grp = G.map(g => GROUP[g]);
+    const S = ya.S, M = ya.money, why0 = `그해 기운 ‘${gS}’·‘${gB}’${dG.length ? `, 10년 흐름 ‘${dG[0]}’` : ''} · 재물 ${M} · 새 자리 ${S.newp} · 변화 ${S.change}`;
+    const B = (kw, tone, w, d, res, tip) => C.push({ kw, f: '사업', tone, w, d, res, tip, why: why0 });
+    const young = age < 22;
+    if (!young && hasG('식신', '상관', '편재') && M >= 52 && S.newp >= 52 && S.change >= 48) B('사업 시작 적기', 'good', 6 + (M - 50) / 5, '내 기술·아이디어를 돈으로 바꾸는 힘과 새 판을 여는 기운이 함께 들어오는 해예요. 창업·부업·독립을 시작하기 좋은 흐름이에요.', M >= 60 ? '작게 시작해도 첫해에 손익분기에 가까워질 가능성이 커요.' : '첫해는 크게 남지 않아도 고객과 경험이 쌓여 다음 해 발판이 돼요.', '처음부터 크게 벌이지 말고, 작은 상품·서비스로 반응을 먼저 확인하세요.');
+    if (grp.includes(1) && grp.includes(2)) B('사업 성장·확장', 'good', 6.5, '재능(만드는 힘)이 바로 돈(재물)으로 이어지는 해예요. 사업을 하고 있다면 매출·고객이 늘고 판로를 넓히기 좋아요.', '확장한 만큼 매출이 따라올 가능성이 커요. 다만 사람·재고를 한 번에 늘리면 관리가 버거워질 수 있어요.', '잘 팔리는 것 하나에 힘을 몰아주고, 확장은 단계별로 하세요.');
+    else if (!young && M >= 62 && S.perf >= 56) B('사업 성장·확장', 'good', 4.5 + (M - 60) / 5, '돈 흐름과 성과가 함께 좋은 해라, 운영 중인 사업이 커지기 좋은 흐름이에요.', '매출이 오르는 해로 남기 쉬워요. 벌어들인 돈의 일부는 다음 해를 위해 남겨 두세요.', '새 거래처·새 채널을 하나 더 열어 보세요.');
+    if (hasG('겁재') || (hasG('비견') && !grp.includes(2) && S.spd >= 55)) B('동업·돈 분쟁 주의', 'care', 5 + (S.spd - 50) / 6, '같이 하자는 사람이 늘지만, 이익을 나누는 문제로 다투거나 내 몫을 빼앗기기 쉬운 해예요. 무리한 투자 권유도 조심해야 해요.', '계약서 없이 시작한 동업은 손해로 끝나기 쉬워요. 미리 정해 두면 큰 문제 없이 지나가요.', '동업·공동 투자는 지분·역할·정산 방식을 문서로 먼저 정하세요.');
+    if (hasG('편관') && S.stress >= 55) B('규제·세무 점검', 'care', 4.5, '외부 압박(규제·단속·세무·민원·큰 거래처의 요구)이 사업에 부담이 되기 쉬운 해예요.', '미리 서류를 정리해 두면 무난히 넘어가요. 준비가 없으면 과태료·추징처럼 생각 밖의 지출로 이어질 수 있어요.', '세금·인허가·계약 서류를 상반기에 한 번 점검하세요.');
+    if (r.pillars.some(p => p.key === 'month' && !p.empty && mod(b - p.b, 12) === 6) || (M < 42 && S.change >= 58)) B('사업 정리·재정비', 'mix', 5, '하던 방식이 흔들려 판을 다시 짜야 하는 해예요. 안 되는 품목·거래를 정리하고 구조를 바꾸기 좋은 때예요.', '정리한 만큼 가벼워져 다음 해 다시 뛸 힘이 생겨요. 붙잡고 있으면 손실이 길어질 수 있어요.', '수익이 안 나는 부분부터 줄이고, 고정비를 다시 계산해 보세요.');
+    if (M < 40) B('사업 버티기·내실', 'care', 4 + (40 - M) / 5, '돈 흐름이 약한 해라 새로 벌이기보다 지키는 데 힘써야 해요.', '큰 확장 없이 버텨 내면 성공인 해예요. 무리한 대출·투자는 부담으로 남기 쉬워요.', '현금을 넉넉히 두고 새 투자는 다음 해로 미루세요.');
+    if (hasG('편인', '정인')) B(young ? '진로·관심 분야 탐색' : '사업 준비·기획', 'mix', 3.5, young ? '아직 사업을 하기엔 이르지만, 나중에 하고 싶은 일의 방향을 찾고 배우기 좋은 해예요.' : '바로 시작하기보다 공부·자격·기획을 다지기 좋은 해예요. 사업 계획서를 쓰고 시장을 조사하기 좋아요.', young ? '관심 분야가 분명해지는 해로 남아요.' : '올해 준비한 것이 1~2년 뒤 시작할 때 큰 힘이 돼요.', young ? '좋아하는 일 하나를 깊게 배워 보세요.' : '사업 계획을 글로 정리하고, 필요한 자격·허가를 미리 알아보세요.');
+    if (!C.some(c => c.f === '사업')) {
+      const ok = M >= 50;
+      B(young ? '진로·관심 분야 탐색' : ok ? '사업 유지·안정' : '사업 신중', ok ? 'mix' : 'care', 2.5, young ? '사업보다는 배우고 경험을 쌓는 시기예요.' : ok ? '사업 면에서 큰 기회나 큰 위기 없이 지금 하던 것을 꾸준히 이어 가기 좋은 해예요.' : '사업을 새로 벌이기엔 받쳐 주는 기운이 약한 해예요. 지금 하는 일을 다지는 데 집중하세요.', young ? '하고 싶은 일의 방향이 조금씩 보이는 해로 남아요.' : ok ? '매출은 평년 수준으로 유지되기 쉬워요.' : '새 사업은 기대보다 더디게 자라기 쉬워요.', young ? '관심 있는 분야의 사람을 만나 이야기를 들어 보세요.' : ok ? '고객 관리와 품질에 집중하세요.' : '시작하려면 작게, 빠져나올 방법을 정해 두고 하세요.');
+    }
+  }
   // 6) 건강: 넘치는 기운
   const tot = r.counts.reduce((a, v) => a + v, 0);
   if (eS === eB && r.counts[eS] / tot >= 0.3) add(`건강: ${EL_HEALTH[eS].split(',')[0]}`, '건강', 'care', 4, `원래 많은 ${EL_PLAIN[eS]} 기운이 그해 한 번 더 겹쳐 쏠림이 커지는 해예요. ${EL_HEALTH[eS]} 쪽을 챙겨 보세요.`, '정기 검진에서 이 부분을 꼭 확인하세요.', `${EL_PLAIN[eS]} 기운 과다`);
@@ -3859,13 +3879,13 @@ function yearKeywords(r, inp, Y) {
   });
   C.sort((a, b) => b.w - a.w);
   const pick = [], perF = {};
-  const SEP = ['건강', '법·서류'];
+  const SEP = ['건강', '법·서류', '사업'];
   C.filter(c => !SEP.includes(c.f)).forEach(c => { if (pick.length < 5 && (perF[c.f] || 0) < 2) { pick.push(c); perF[c.f] = (perF[c.f] || 0) + 1; } });
-  SEP.forEach(f => C.filter(c => c.f === f && c.w >= 2).slice(0, 2).forEach(c => pick.push(c)));
+  SEP.forEach(f => C.filter(c => c.f === f && c.w >= 2).sort((a, b) => b.w - a.w).slice(0, 2).forEach(c => pick.push(c)));
   const k1 = pick[0], k2 = pick[1];
   const j = (w, a, b) => josa(w, a, b).slice(-a.length);
   const head = k2 ? `${Y}년은 ‘${k1.kw}’${j(k1.kw, '과', '와')} ‘${k2.kw}’${j(k2.kw, '이', '가')} 큰 줄기인 해예요.` : `${Y}년은 ‘${k1.kw}’${j(k1.kw, '이', '가')} 큰 줄기인 해예요.`;
-  pick.forEach(c => { c.res = ykResult(c, ya); });
+  pick.forEach(c => { if (!c.res) c.res = ykResult(c, ya); });
   return { Y, idx, age, ya, pick, head };
 }
 // ---- 그해 세상 흐름 (모두 공통, 간지로 본 전통 해석) ----
@@ -3939,7 +3959,8 @@ function ykSummary(K) {
   const goodK = K.pick.find(c => c.tone === 'good'), careK = K.pick.find(c => c.tone === 'care');
   const ye = w => josa(w, '이에요', '예요').slice(w.length);
   const tail = goodK && careK ? ` 가장 크게 남을 좋은 일은 <b>#${goodK.kw}</b>, 가장 조심할 일은 <b>#${careK.kw}</b>${ye(careK.kw)}.` : goodK ? ` 가장 크게 남을 좋은 일은 <b>#${goodK.kw}</b>${ye(goodK.kw)}.` : careK ? ` 가장 조심할 일은 <b>#${careK.kw}</b>${ye(careK.kw)}.` : '';
-  return `${cp}, ${mp}, ${tp}으로 기울어요. ${all}${tail}`;
+  const bz = K.pick.find(c => c.f === '사업');
+  return `${cp}, ${mp}, ${tp}으로 기울어요.${bz ? ` 사업은 <b>#${bz.kw}</b> 흐름이에요.` : ''} ${all}${tail}`;
 }
 function renderYearKw() {
   if (!last || !lastInp) return;
@@ -3951,8 +3972,8 @@ function renderYearKw() {
     const K = yearKeywords(last, lastInp, Y), ya = K.ya;
     h += `<div class="yk-y${Y === nowY ? ' now' : ''}" data-y="${Y}"><div class="yk-head"><b>${Y}년</b><span class="yk-gz">${ganjiKo(K.idx)}년 ${ganjiName(K.idx)}</span><span class="plain">${K.age}세</span>${Y === nowY ? '<span class="yk-now">올해</span>' : ''}<span class="yk-sc">직업 <b>${ya.career}</b> · 재물 <b>${ya.money}</b> · 이직 <b>${ya.transfer}</b></span></div>`;
     const W = yearWorld(Y);
-    const fcls = f => f === '건강' ? ' yk-fh' : f === '법·서류' ? ' yk-fl' : '';
-    const chip = (c, id) => `<button type="button" class="yk-chip ${YK_FIELD_COL[c.tone]}${fcls(c.f)}${all ? ' on' : ''}" data-i="${id}" aria-expanded="${all}"><small>${c.f === '건강' ? '건강 ✚' : c.f === '법·서류' ? '법·서류 ⚖' : c.f}</small>#${c.kw}</button>`;
+    const fcls = f => f === '건강' ? ' yk-fh' : f === '법·서류' ? ' yk-fl' : f === '사업' ? ' yk-fb' : '';
+    const chip = (c, id) => `<button type="button" class="yk-chip ${YK_FIELD_COL[c.tone]}${fcls(c.f)}${all ? ' on' : ''}" data-i="${id}" aria-expanded="${all}"><small>${c.f === '건강' ? '건강 ✚' : c.f === '법·서류' ? '법·서류 ⚖' : c.f === '사업' ? '사업 ◆' : c.f}</small>#${c.kw}</button>`;
     const det = (c, id) => `<div class="yk-det ${YK_FIELD_COL[c.tone]}" data-i="${id}"${all ? '' : ' hidden'}><div class="yk-dh"><b>#${c.kw}</b><span>${c.f} · ${YK_TONE[c.tone]}</span></div><p>${c.d}</p>${c.res ? `<p class="yk-res"><b>예상 결과</b> ${c.res}</p>` : ''}${c.tip ? `<p class="yk-tip"><b>이렇게 해 보세요</b> ${c.tip}</p>` : ''}<p class="yk-why">근거: ${c.why}</p></div>`;
     h += `<div class="yk-part yk-world"><h4>세상 흐름 <span>모두에게 공통 · ${W.title}</span></h4><div class="yk-chips">${W.items.map((c, i) => chip(c, 'w' + i)).join('')}</div>${W.items.map((c, i) => det(c, 'w' + i)).join('')}</div>`;
     h += `<div class="yk-part"><h4>나에게 <span>내 사주 기준</span></h4><p class="yk-line">${K.head}</p><div class="yk-chips">${K.pick.map((c, i) => chip(c, i)).join('')}</div>${K.pick.map((c, i) => det(c, i)).join('')}</div>`;
